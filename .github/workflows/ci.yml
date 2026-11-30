@@ -17,6 +17,17 @@ jobs:
         with: 
           distribution: temurin 
           java-version: '21' 
+          cache: maven
  
       - name: Construire et tester 
         run: ./mvnw -B verify
+      - name: Publier le JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: bulletin-jar
+          path: target/bulletin-1.0-SNAPSHOT-jar-with-dependencies.jar
+      - name: Publier le rapport de couverture
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-couverture
+          path: target/site/jacoco/
