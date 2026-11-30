@@ -20,3 +20,32 @@ jobs:
  
       - name: Construire et tester 
         run: ./mvnw -B verify
+publier:
+  needs: build
+  if: github.event_name == 'push'
+  runs-on: ubuntu-latest
+  permissions:
+    contents: read
+    packages: write
+  env:
+    IMAGE: ghcr.io/ismailbhdev/bulletin
+    VERSION: ${{ github.run_number }}
+  steps:
+    - name: Récupérer le code
+      uses: actions/checkout@v6
+
+    - name: Récupérer le JAR testé
+      uses: actions/download-artifact@v8
+      with:
+        name: bulletin-jar
+        path: target
+
+    - name: Se connecter au registre
+      run: |
+        echo "${{ secrets.GITHUB_TOKEN }}" |
+          docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+    - name: Construire et publier l'image
+      run: |
+        docker build -t $IMAGE:$VERSION .
+        docker push $IMAGE:$VERSION
