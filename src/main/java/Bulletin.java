@@ -3,7 +3,7 @@ import com.google.gson.GsonBuilder;
 
 public class Bulletin {
     static final int NB_NOTES = 3;
-    static final int BONUS = 5;
+    static final int BONUS = 10;
     static final int SEUIL_REUSSITE = 60;
     public static void main(String[] args) {
         System.out.println("Bulletins du cours INF1763");
